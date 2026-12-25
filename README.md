@@ -6,11 +6,11 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
-## Movement in 1.8
+## Movement in 1.9
 
-Choose **Loadout → Free Run** to practice. Hold **W** to sprint and add **Z** to walk. Press **V** to switch between the side and chase cameras. **Shift** jumps and **Space** dashes. Release the movement keys to brake, or change direction to turn.
+Choose **Loadout → Free Run**. Hold **W** to sprint, then switch directly to **S**. Watch the lead boot brake and the other foot take the next step. Try **Shift** from a standstill and again while running. **V** switches between side and chase views. Hold **Z** to walk or tap **Space** to dash.
 
-The new stride covers more ground with each step at the same top speed. Shoulders and arms follow retargeted motion capture, and the feet roll over the toes before lifting. The jump and dodge use different launches for movement and standing starts.
+All 50 operatives use the new turn. Their gaze leads the shoulders into the change of direction, arms balance the weapon and coat panels move around the legs. Jumps now ease into lift-off and landing without changing attack timing.
 
 ## Start playing
 
@@ -37,7 +37,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.8.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.9.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
