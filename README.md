@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Character and combat pass in 1.11.1
+
+All 50 operatives have revised Blender head meshes. Open **Operatives** for a close-up. Choose **Loadout** and rotate with **A / D** to see the new profiles.
+
+In manual combat, hold **J** to carry a landed basic hit into the next swing earlier. A miss or the fourth hit still takes the full recovery. Each hit shifts weight through the hips, and the target twists with the direction of the blow. The shoulder camera pulls back during a dash or a group fight. Press **V** for the wide view.
+
 ## Physical impacts in 1.11
 
 Hit an armored enemy to dislodge spinning fragments. Try Piper's pistols in Training and watch the brass fly from each gun. Dash with **Space** or land a jump with **Shift** in Free Run for two different ground effects. **C** freezes the action for a closer look.
@@ -44,7 +50,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.11.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.11.1. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
