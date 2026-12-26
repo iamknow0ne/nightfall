@@ -6,11 +6,11 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
-## Movement in 1.9
+## Movement in 1.10
 
-Choose **Loadout → Free Run**. Hold **W** to sprint, then switch directly to **S**. Watch the lead boot brake and the other foot take the next step. Try **Shift** from a standstill and again while running. **V** switches between side and chase views. Hold **Z** to walk or tap **Space** to dash.
+Choose **Loadout → Free Run**. Hold **W** to sprint and add **Z** to walk. Change direction, jump with **Shift**, or dash with **Space**. **V** switches the camera and **B** hides or restores the interface.
 
-All 50 operatives use the new turn. Their gaze leads the shoulders into the change of direction, arms balance the weapon and coat panels move around the legs. Jumps now ease into lift-off and landing without changing attack timing.
+Choose **Loadout → Training**, press **T** and hold **J** to compare the weapons. Heavy weapons use both hands during big strikes. Grip placement, weapon balance, impact recoil, boot contact and articulated armor now respond to movement on all 50 operatives.
 
 ## Start playing
 
@@ -29,6 +29,7 @@ Choose **Operatives** to switch fighters. Choose **Loadout → Training** to tes
 | Space / Shift | Dash or counter / jump |
 | F / H | Execute / hijack |
 | Tab | Manual → auto path → auto battle |
+| V / B | Change view / toggle HUD |
 | C | Freeze and enter photo mode |
 | A / D, W / S, P in photo mode | Orbit, zoom, download PNG |
 | Escape | Pause or return |
@@ -37,7 +38,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.9.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.10.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
