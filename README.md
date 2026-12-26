@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Portraits and movement in 1.12.0
+
+The 50 operatives have revised faces and individual hair profiles across 11 hairstyle families. Look for differences in cheekbones, noses, jawlines and brows. Turn the model with **A / D** in the fitting room to see the new necklines and layered hairstyles. In combat, loose locks and the panels of 23 coats respond to turns, wind and contact with the body.
+
+Press **V** to switch between cameras during a mission. In shoulder view, use the mouse wheel to get closer to the action or pull back.
+
 ## Individual silhouettes in 1.11.3
 
 The 50 operatives have different body proportions. Compare Nyx, Yuna, Imani and Sora in **Operatives → Full Body**. In the fitting room, use **A / D** to turn the model. The same shapes and fitted clothing appear in combat. Shoulder and hip spacing, the reach of each arm and the collision volumes for hair and cloth follow the models.
@@ -62,7 +68,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.11.3. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.12.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
