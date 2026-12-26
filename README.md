@@ -6,11 +6,11 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
-## Grip and evasions in 1.15.0
+## Grip and evasions in 1.15.1
 
 Open **Loadout → Training**, choose **Vesper** and press **T**. Use **V** for a side view, **X** for the three-cut signature and **Space** with a direction to evade. With **Piper**, watch the trigger fingers alternate during a burst.
 
-Every soft glove now uses 15 finger joints. Grip tightness follows acceleration and load. On the eight powered gauntlets the original metal plates articulate around their hinges. Dodge push-off and braking use the same path as the player controller. Twin attacks still combine single-blade recordings. The rear arm now follows the torso through the passing cut, with additional clearance between the two blades.
+Every soft glove now uses 15 finger joints. Grip tightness follows acceleration and load. On the eight powered gauntlets the original metal plates articulate around their hinges. Dodge push-off and braking use the same path as the player controller. The lead heel now completes its swing before the sprint contact lock engages. Twin attacks still combine single-blade recordings. The rear arm now follows the torso through the passing cut, with additional clearance between the two blades.
 
 ## Martial arts capture in 1.14.0
 
@@ -86,7 +86,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.15.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.15.1. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
