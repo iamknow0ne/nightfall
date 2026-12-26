@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Weapon handling in 1.13.0
+
+Try **Yuna** with a spear, **Tama** with a heavy blade and **Piper** with two pistols. Open **Loadout → Training**, press **T** for a target, **V** for a side view and **X** for a signature. Hold **J** to continue the combo.
+
+All 50 operatives use new shoulder, elbow and knee deformation. Grip geometry follows the handle and trigger. Yuna leads with her left hand, while Tama keeps both hands on the hilt during the windup, strike and recovery. Each weapon's mass distribution affects how the wrists and upper body follow a change of direction.
+
 ## Portraits and movement in 1.12.0
 
 The 50 operatives have revised faces and individual hair profiles across 11 hairstyle families. Look for differences in cheekbones, noses, jawlines and brows. Turn the model with **A / D** in the fitting room to see the new necklines and layered hairstyles. In combat, loose locks and the panels of 23 coats respond to turns, wind and contact with the body.
@@ -44,7 +50,7 @@ Choose **Loadout → Training**, press **T** and hold **J** to compare the weapo
 
 ## Start playing
 
-Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Choose **Play game** to download about 86 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
+Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Choose **Play game** to download about 100 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
 
 Choose **Operatives** to switch fighters. Choose **Loadout → Training** to test a weapon or **Deploy** to enter a mission. Use the controls during loading to see the key bindings.
 
@@ -68,7 +74,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.12.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.13.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
