@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Footwork and tailoring in 1.11.2
+
+In **Loadout → Training**, press **T** and hold **J**. Use **X** for a signature attack. Watch Yuna extend into her spear thrust, Imani pivot on the ball of her foot and Piper take a lateral step between pairs of shots.
+
+Choose **Operatives** to switch fighters. The wardrobe now includes 50 individual cuts across 13 garment families, ranging from short biker jackets to split skirts and layered kimonos. In the fitting room choose **Fabric Detail** and hold **A / D** to turn. Enable **Rays** in settings to see the light cast shadows from your animated character.
+
+The personal wardrobe adds 33 removable accessories. Select **Custom** in the fitting room to wear the matching piece, or **None** to take it off. Hair follows the turn of the head and reacts to the neck and shoulders. The 23 split coats respond to leg contact, motion and wind, with separate bending and damping for six fabrics.
+
 ## Character and combat pass in 1.11.1
 
 All 50 operatives have revised Blender head meshes. Open **Operatives** for a close-up. Choose **Loadout** and rotate with **A / D** to see the new profiles.
@@ -50,7 +58,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.11.1. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.11.2. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
