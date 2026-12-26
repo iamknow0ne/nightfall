@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Physical impacts in 1.11
+
+Hit an armored enemy to dislodge spinning fragments. Try Piper's pistols in Training and watch the brass fly from each gun. Dash with **Space** or land a jump with **Shift** in Free Run for two different ground effects. **C** freezes the action for a closer look.
+
+Jolt simulates loose metal on the roof. Effekseer adds contact sparks, muzzle flashes, dash sparks and expanding pressure waves. Damage, attack windows and movement still use the same Unity combat controller.
+
 ## Movement in 1.10
 
 Choose **Loadout → Free Run**. Hold **W** to sprint and add **Z** to walk. Change direction, jump with **Shift**, or dash with **Space**. **V** switches the camera and **B** hides or restores the interface.
@@ -38,10 +44,12 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.10.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.11.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
+- [Jolt Physics 5.3.0](https://github.com/jrouwe/JoltPhysics) by Jorrit Rouwe, [MIT license](docs/StreamingAssets/Jolt-License.txt).
+- [Effekseer for Unity 1.80.8](https://github.com/effekseer/EffekseerForUnity) by the Effekseer Project, [MIT license](docs/StreamingAssets/Effekseer-License.txt).
 - [Humanoit](https://github.com/azakhary/humanoit) rendering code and Soft Porcelain v1 maps by Avetis Zakharyan and Humanoit contributors, adapted under the [MIT license](docs/StreamingAssets/Humanoit-License.txt).
 - The facial meshes adapt the [MediaPipe canonical face model](https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_geometry/data), using fitted landmarks, subdivision and additional scalp and jaw geometry. [Apache 2.0 license](docs/Assets/LICENSE-MediaPipe.txt).
 - The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Motion clips retargeted from [Bruce Hahne’s BVH conversion](docs/Assets/CMU.txt).
