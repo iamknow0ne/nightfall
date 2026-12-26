@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Training camera and weapon motion in 1.17.0
+
+Open **Loadout → Training**, then press **T** to train with a target. Press **G** to move the camera toward the right hand, then the left, then back to the full side view. Press **M** to cycle between half, quarter and normal speed. The camera and speed buttons also work with the mouse. Press **B** to hide the HUD. Leaving target practice restores normal timing.
+
+The weapon solver carries wrist velocity through reversals and lets the elbow turn around a fixed grip. On a punch it shares the turn between the forearm and upper arm. For long weapons it checks both grips again after a blade touches the ground.
+
 ## Combos in 1.16.0
 
 In **Loadout → Training**, choose **Vesper**, press **T** and **V**, then hold **J**. On a connected swing she can start preparing the opposite arm while the first blade decelerates. Release **J** to return to guard or press **K** on a hit to enter Cross Cut. Try **Yuna** for the forward grip on the spear and **Imani** for the moving knuckle plates.
@@ -94,7 +100,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.16.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.17.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
