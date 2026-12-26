@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Combos in 1.16.0
+
+In **Loadout → Training**, choose **Vesper**, press **T** and **V**, then hold **J**. On a connected swing she can start preparing the opposite arm while the first blade decelerates. Release **J** to return to guard or press **K** on a hit to enter Cross Cut. Try **Yuna** for the forward grip on the spear and **Imani** for the moving knuckle plates.
+
+The upper body anticipates a held or buffered attack. The controller still decides whether it executes. Heavy weapons and spears use a shared reach calculation for the two hands. The gloves close according to grip diameter and strike timing. Pistol index fingers track the moving triggers. The gauntlets use independent springs driven by the motion of each fist.
+
+Twin attacks combine existing single-weapon recordings. The downloadable preview of Rapa Motion's dagger locomotion is excluded from all distributed builds.
+
 ## Grip and evasions in 1.15.1
 
 Open **Loadout → Training**, choose **Vesper** and press **T**. Use **V** for a side view, **X** for the three-cut signature and **Space** with a direction to evade. With **Piper**, watch the trigger fingers alternate during a burst.
@@ -86,7 +94,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.15.1. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.16.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
