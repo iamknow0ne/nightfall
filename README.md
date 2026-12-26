@@ -6,6 +6,12 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Martial arts capture in 1.14.0
+
+Try **Yuna** and **Tama** in **Loadout → Training**. Press **T** for a target, **V** for the side view, then **X**. Hold **J** and press **K** after a hit. Watch the difference between the spear lunge and the two-handed cut as the rear leg supports the recovery.
+
+All 50 fighters have revised Blender meshes. Their arms and legs change shape with exertion. The weapon's mass distribution and rotation affect how the hips and torso counterbalance the strike. The game blends 27 motion excerpts from [KungfuAthleteBot](https://huggingface.co/datasets/LuluCao/KungfuAthleteBot) and [Carnegie Mellon](https://mocap.cs.cmu.edu/) with the existing moves. Twin blades combine two single-blade actions. The game solves grips, prop motion and foot contacts at runtime.
+
 ## Weapon handling in 1.13.0
 
 Try **Yuna** with a spear, **Tama** with a heavy blade and **Piper** with two pistols. Open **Loadout → Training**, press **T** for a target, **V** for a side view and **X** for a signature. Hold **J** to continue the combo.
@@ -74,7 +80,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.13.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.14.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
