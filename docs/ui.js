@@ -148,11 +148,65 @@
     byId('credits').showModal();
   }
 
+  // Controllers. With several connected, the one used last is read.
+  let padIndex = -1;
+  function currentPad() {
+    let list = [];
+    try { list = [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(p => p && p.connected !== false); } catch {}
+    const live = list.find(p => p.buttons.some(b => b.pressed) || p.axes.slice(0, 4).some(a => Math.abs(a) > .5 && Math.abs(a) <= 1));
+    if (live) padIndex = live.index;
+    return list.find(p => p.index === padIndex) || list[0];
+  }
+  // Fills 4 axes and 20 buttons. Returns 0 none, 1 Xbox and others, 2 PlayStation, 3 Switch.
+  function pad(out) {
+    out.fill(0);
+    const p = currentPad();
+    if (!p) return 0;
+    for (let i = 0; i < 4; i++) out[i] = Math.max(-1, Math.min(1, p.axes[i] || 0));
+    for (let i = 0; i < Math.min(20, p.buttons.length); i++) out[4 + i] = p.buttons[i].pressed ? 1 : p.buttons[i].value;
+    // Pads outside the standard mapping report the directional pad as one axis.
+    if (p.mapping !== 'standard' && p.axes.length > 9 && Math.abs(p.axes[9]) <= 1.05) {
+      const way = Math.round((p.axes[9] + 1) * 3.5);
+      if ([7, 0, 1].includes(way)) out[16] = 1;
+      if ([3, 4, 5].includes(way)) out[17] = 1;
+      if ([5, 6, 7].includes(way)) out[18] = 1;
+      if ([1, 2, 3].includes(way)) out[19] = 1;
+    }
+    if (/054c|playstation|dualshock|dualsense|wireless controller/i.test(p.id) && !/xbox/i.test(p.id)) return 2;
+    return /057e|nintendo|switch|joy-con/i.test(p.id) ? 3 : 1;
+  }
+  const padName = () => ((currentPad() || {}).id || '').replace(/\s*\(.*$/, '').replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, '').trim() || 'Controller';
+  function rumble(power, ms) {
+    const p = currentPad(), motor = p && p.vibrationActuator;
+    if (motor && motor.playEffect) motor.playEffect('dual-rumble', {duration: ms, strongMagnitude: power, weakMagnitude: power * .6}).catch(() => {});
+    else if (coarse && navigator.vibrate) navigator.vibrate(Math.round(ms * power));
+  }
+
+  // Free mouse look. The browser only grants the pointer on a click or a key,
+  // and may refuse, so ask once for each of those while the game wants it.
+  let wantPointer = false, travel = 0;
+  const heldPointer = () => document.pointerLockElement === canvas;
+  function askPointer() {
+    if (!wantPointer || heldPointer() || !canvas.requestPointerLock) return;
+    try { Promise.resolve(canvas.requestPointerLock()).catch(() => {}); } catch {}
+  }
+  function pointer(want) {
+    if (want === wantPointer) return;
+    wantPointer = want;
+    travel = 0;
+    if (want) { if (navigator.userActivation && navigator.userActivation.isActive) askPointer(); }
+    else if (heldPointer()) document.exitPointerLock();
+  }
+  canvas.addEventListener('mousedown', askPointer);
+  canvas.addEventListener('keydown', event => { if (event.key !== 'Escape' && !event.repeat) askPointer(); });
+  document.addEventListener('mousemove', event => { if (heldPointer()) travel += event.movementX || 0; });
+  function look() { const moved = travel; travel = 0; return moved; }
+
   let left = false;
   const canFill = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-  // Bits: in fullscreen, fullscreen allowed, touch screen, fullscreen just left.
+  // Bits: in fullscreen, fullscreen allowed, touch screen, fullscreen just left, pointer held.
   function state() {
-    const bits = (isFull() ? 1 : 0) | (canFill ? 2 : 0) | (coarse ? 4 : 0) | (left ? 8 : 0);
+    const bits = (isFull() ? 1 : 0) | (canFill ? 2 : 0) | (coarse ? 4 : 0) | (left ? 8 : 0) | (heldPointer() ? 16 : 0);
     left = false;
     return bits;
   }
@@ -182,7 +236,7 @@
 
   window.NightfallUI = Object.freeze({
     canvas, onStart(callback) { start = callback; }, progress, ready, error, toggleFullscreen,
-    attach(instance) { player = instance; fit(); }, ratio, width, state, pickSave, takeSave, credits,
+    attach(instance) { player = instance; fit(); }, ratio, width, state, pickSave, takeSave, credits, pad, padName, rumble, pointer, look,
     keys: () => codes.map(code => labels[code]).join(''), refresh: () => refresh
   });
   relabel();
@@ -207,6 +261,14 @@
       event.preventDefault();
       launch();
     }
+  });
+
+  // A controller can start the game too.
+  addEventListener('gamepadconnected', function poll() {
+    if (screen.state !== 'title') return;
+    const p = currentPad();
+    if (p && !controls.open && !byId('credits').open && (p.buttons[0].pressed || (p.buttons[9] && p.buttons[9].pressed))) return launch();
+    requestAnimationFrame(poll);
   });
 
   fullscreen.hidden = !canFill;

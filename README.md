@@ -6,6 +6,28 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape, then switch Gore off in the Game tab before deploying.
 
+## Controls in 1.23.0
+
+- **Keyboard and mouse.** Every action has two slots, and either can hold a key or a mouse button. The camera can turn with the mouse all the time or only while a button is held.
+- **Controllers.** Xbox, PlayStation, Switch and generic pads work in fights, in photo mode and in every menu. The game shows the button names of the pad in use. Each button can be reassigned, the sticks can be swapped, and the dead zone and camera speed are adjustable.
+- **Touch layout.** **Settings → Controls → Touch → Arrange buttons** opens an editor over the paused fight. Drag any button to move it, pinch to resize it, and show or hide it. Opacity and a left-handed layout are there too.
+- **Attack help.** The one-button style from phones is now an option for keyboards and controllers, under **Game**.
+- **Also new.** Inverted camera, vibration for controllers and phones that support it, and a pause key.
+
+| Controller | Action |
+| --- | --- |
+| Left stick | Move, tilt a little to walk |
+| Right stick | Turn the camera |
+| X / Square | Attack |
+| Y / Triangle | Follow-up on gold |
+| B / Circle | Dash and counter |
+| A / Cross | Jump |
+| LB, RB | Skills |
+| LT, RT | Signature, ultimate |
+| Right stick click, left stick click | Execute, hijack |
+| Directional pad | Auto mode, camera, hide display, photo mode |
+| Menu / Options | Pause |
+
 ## Settings, keys and touch in 1.22.0
 
 - **Settings.** Five tabs replace the row of small switches: Picture, Sound, Game, Controls and Save. They work with the mouse, a finger or the arrow keys, and each option explains itself.
@@ -149,7 +171,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.22.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.23.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
