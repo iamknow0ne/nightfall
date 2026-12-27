@@ -50,8 +50,119 @@
     catch (exception) { error(exception); }
   }
 
+  // Unity reads physical key positions, so WASD sits in the same place on every
+  // keyboard. The printed letters differ. Ask the browser for them, and where it
+  // cannot answer, learn from the keys that are pressed.
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const codes = [...letters].map(c => 'Key' + c).concat('Comma', 'Period');
+  const layouts = {
+    qwerty: {KeyA:'A', KeyQ:'Q', KeyW:'W', KeyZ:'Z', KeyM:'M', KeyY:'Y', Comma:',', Period:'.'},
+    azerty: {KeyA:'Q', KeyQ:'A', KeyW:'Z', KeyZ:'W', KeyM:',', KeyY:'Y', Comma:';', Period:':'},
+    qwertz: {KeyA:'A', KeyQ:'Q', KeyW:'W', KeyZ:'Y', KeyM:'M', KeyY:'Z', Comma:',', Period:'.'}
+  };
+  const labels = {};
+  codes.forEach((code, i) => labels[code] = (letters + ',.')[i]);
+  function relabel() {
+    for (const cap of document.querySelectorAll('kbd[data-keys]'))
+      cap.textContent = [...cap.dataset.keys].map(c => c === ' ' ? c : labels['Key' + c]).join('');
+  }
+  function learn(code, key) {
+    const label = key && key.length === 1 ? key.toUpperCase() : '';
+    if (!(code in labels) || labels[code] === label || !/^[A-Z0-9,.;:!'\/-]$/.test(label)) return;
+    if ('KeyA KeyQ KeyW KeyZ KeyY'.includes(code)) {
+      const match = Object.values(layouts).find(map => map[code] === label);
+      if (match) Object.assign(labels, match);
+    }
+    labels[code] = label;
+    relabel();
+  }
+  if (/^fr(-(FR|BE))?$/i.test(navigator.language || '')) Object.assign(labels, layouts.azerty);
+  if (navigator.keyboard && navigator.keyboard.getLayoutMap)
+    navigator.keyboard.getLayoutMap().then(map => { for (const code of codes) learn(code, map.get(code)); }).catch(() => {});
+  document.addEventListener('keydown', event => {
+    if (!event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) learn(event.code, event.key);
+  }, true);
+
+  // Width of the drawing buffer. Automatic is 1600, or 1280 on a phone. The
+  // choice belongs to this device, so it is kept apart from the save.
+  const coarse = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
+  const valid = n => n >= 960 && n <= 2880 ? n : 0;
+  let player, chosen = 0, automatic = coarse ? 1280 : 1600;
+  try {
+    const asked = new URLSearchParams(location.search).get('res');
+    if (asked === 'auto') localStorage.removeItem('nightfall.res');
+    else if (valid(Number(asked))) localStorage.setItem('nightfall.res', asked);
+    chosen = valid(Number(asked)) || valid(Number(localStorage.getItem('nightfall.res')));
+  } catch {}
+  const ratio = () => Math.max(.5, Math.min(window.devicePixelRatio || 1, (chosen || automatic) / Math.max(1, canvas.clientWidth)));
+  // Unity reads this ratio every frame. Keep the buffer at the chosen width
+  // when the window is resized or enters fullscreen.
+  function fit() { if (player) player.Module.devicePixelRatio = ratio(); }
+  new ResizeObserver(fit).observe(canvas);
+  addEventListener('resize', fit);
+  // 0 is automatic, -1 lets the game step automatic down, -2 only asks.
+  function width(value) {
+    if (value === -1) automatic = Math.min(automatic, 1280);
+    else if (value >= 0) {
+      chosen = valid(value);
+      try {
+        if (chosen) localStorage.setItem('nightfall.res', String(chosen));
+        else localStorage.removeItem('nightfall.res');
+      } catch {}
+    }
+    fit();
+    return chosen;
+  }
+
+  // Display refresh rate, for the frame rate limit. Take the quickest frames,
+  // because a busy page only ever makes them longer.
+  let refresh = 60;
+  (function measure() {
+    const gaps = [];
+    let last = 0;
+    requestAnimationFrame(function tick(now) {
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 50) return requestAnimationFrame(tick);
+      const rate = 1000 / gaps.sort((a, b) => a - b)[10];
+      refresh = [60, 75, 90, 100, 120, 144, 165, 240].reduce((a, b) => Math.abs(b - rate) < Math.abs(a - rate) ? b : a);
+    });
+  })();
+
+  // Save files. The picker answers later, so the game collects the text.
+  let picked = null;
+  function pickSave() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      try { picked = file && file.size < 65536 ? await file.text() : '-'; } catch { picked = '-'; }
+      canvas.focus({preventScroll:true});
+    });
+    input.click();
+  }
+  function takeSave() { const text = picked; picked = null; return text; }
+
+  function credits() {
+    byId('credits').showModal();
+  }
+
+  let left = false;
+  const canFill = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  // Bits: in fullscreen, fullscreen allowed, touch screen, fullscreen just left.
+  function state() {
+    const bits = (isFull() ? 1 : 0) | (canFill ? 2 : 0) | (coarse ? 4 : 0) | (left ? 8 : 0);
+    left = false;
+    return bits;
+  }
+
   const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function reflectFullscreen() {
+    // Escape normally leaves fullscreen before the game hears it. Where the
+    // browser allows, keep a short press for pausing and a long one for leaving.
+    if (isFull()) navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape']).catch(() => {});
+    else left = true;
     fullscreen.dataset.active = String(isFull());
     fullscreen.title = isFull() ? 'Exit fullscreen' : 'Enter fullscreen';
     fullscreen.setAttribute('aria-label', fullscreen.title);
@@ -70,17 +181,24 @@
   }
 
   window.NightfallUI = Object.freeze({
-    canvas, onStart(callback) { start = callback; }, progress, ready, error, toggleFullscreen
+    canvas, onStart(callback) { start = callback; }, progress, ready, error, toggleFullscreen,
+    attach(instance) { player = instance; fit(); }, ratio, width, state, pickSave, takeSave, credits,
+    keys: () => codes.map(code => labels[code]).join(''), refresh: () => refresh
   });
+  relabel();
 
   play.addEventListener('click', launch);
   help.addEventListener('click', () => controls.showModal());
-  controls.addEventListener('click', event => {
-    if (event.target !== controls) return;
-    const rect = controls.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) controls.close();
-  });
+  byId('show-credits').addEventListener('click', () => { controls.close(); credits(); });
+  for (const box of [controls, byId('credits')]) {
+    box.addEventListener('click', event => {
+      if (event.target !== box) return;
+      const rect = box.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) box.close();
+    });
+    box.addEventListener('close', () => { if (screen.state === 'playing') canvas.focus({preventScroll:true}); });
+  }
   document.addEventListener('keydown', event => {
     if (screen.state === 'playing' || controls.open || event.defaultPrevented ||
         event.target instanceof HTMLButtonElement || event.repeat ||
@@ -91,7 +209,7 @@
     }
   });
 
-  fullscreen.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  fullscreen.hidden = !canFill;
   fullscreen.addEventListener('click', toggleFullscreen);
   for (const event of ['fullscreenchange','webkitfullscreenchange'])
     document.addEventListener(event, reflectFullscreen);

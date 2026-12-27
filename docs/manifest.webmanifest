@@ -1,0 +1,10 @@
+{
+  "name": "NIGHTFALL",
+  "short_name": "NIGHTFALL",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#060e15",
+  "theme_color": "#060e15",
+  "icons": [{"src": "Assets/Nightfall.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"}]
+}

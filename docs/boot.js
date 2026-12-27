@@ -120,18 +120,6 @@
     P.getError = function() { return settled ? 0 : error.call(this); };
   }
 
-  // Width of the drawing buffer. 1600 stays the default. Open the page with
-  // ?res=1280 for slow GPUs or ?res=2240 for sharp high-DPI displays. The
-  // choice is remembered; ?res=1600 restores the default.
-  function renderWidth() {
-    const asked = Number(new URLSearchParams(location.search).get('res'));
-    try {
-      if (asked >= 960 && asked <= 2880) localStorage.setItem('nightfall.res', String(asked));
-      const kept = Number(localStorage.getItem('nightfall.res'));
-      return kept >= 960 && kept <= 2880 ? kept : 1600;
-    } catch { return asked >= 960 && asked <= 2880 ? asked : 1600; }
-  }
-
   ui.onStart(async () => {
     try {
       if (typeof WebAssembly !== 'object' || !document.createElement('canvas').getContext('webgl2')) {
@@ -151,7 +139,7 @@
       const cfg = {
         ...binary, frameworkUrl: build.framework, streamingAssetsUrl:'StreamingAssets',
         productVersion: build.version, productName:'Nightfall', companyName:'Scarlet District',
-        devicePixelRatio: Math.max(.5, Math.min(window.devicePixelRatio || 1, renderWidth() / Math.max(1, canvas.clientWidth))),
+        devicePixelRatio: ui.ratio(),
         showBanner(message, type) {
           if (type === 'error') {
             console.error(message);
@@ -162,6 +150,10 @@
       const player = await createUnityInstance(canvas, cfg, p =>
         ui.progress(.84 + Math.min(1, p) * .15, p < .65 ? 'Starting engine' : 'Preparing district'));
       if (failed) return;
+      ui.attach(player);
+      // The browser can take the graphics device away, for example after sleep.
+      canvas.addEventListener('webglcontextlost', () =>
+        ui.error('The browser stopped the graphics. Your progress is saved. Reload to continue.'));
       await Promise.race([firstFrame, new Promise((_, reject) => setTimeout(() =>
         reject(new Error('The district took too long to start. Try again in a fresh tab.')), 90000))]);
       if (failed) return;

@@ -123,6 +123,15 @@ dialog button svg{width:20px}
 .bindings dl div{padding:10px 0;border-top:1px solid #29363e;gap:10px}
 .bindings kbd{display:block;min-width:30px;text-align:center;padding:4px 8px;white-space:nowrap;background:#1a2934;border-bottom:1px solid #80919f;letter-spacing:.08em;font:16px/1.1 Head,sans-serif}
 dialog p{font-size:15px;color:var(--mist)}
+.bindings dd{display:flex;gap:6px;flex:none}
+dialog footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+dialog footer kbd{font:15px/1 Head,sans-serif;color:#ffd18a}
+dialog footer button{width:auto;padding:0 12px;font:17px/1 Head,sans-serif;letter-spacing:.065em;background:#1a2934}
+.touch-note,.touch-guide{display:none}
+#credits ul{list-style:none;margin:20px 0 0;padding:0}
+#credits li{padding:10px 0;border-top:1px solid #29363e;color:var(--mist)}
+#credits strong{color:var(--ink);font-weight:normal}
+#credits a{color:#69e4f6;white-space:nowrap}
 @media(max-width:900px),(max-height:470px){
   :root{--edge:5vw;--foot:5vh;--cta:clamp(44px,9vh,52px)}
   .primary{padding:0 12px}
@@ -189,4 +198,18 @@ dialog p{font-size:15px;color:var(--mist)}
 @media (prefers-reduced-motion:reduce){
   #weather{display:none}
   .primary::before,#fullscreen{transition:none}
+}
+/* A phone or tablet without a mouse. Show gestures instead of keys, and let
+   the game fill screens that are wider than 16:9. */
+@media(hover:none) and (pointer:coarse){
+  .bindings,.key-note{display:none}
+  .touch-note{display:block}
+  .touch-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin:14px 0}
+  .touch-guide div{padding:9px 0;border-top:1px solid #29363e}
+  .touch-guide dt{font:17px/1.2 Head,sans-serif;color:#69e4f6}
+  .touch-guide dd{font-size:14px;color:var(--mist)}
+  #credits li{padding:12px 0}
+}
+@media(hover:none) and (pointer:coarse) and (min-aspect-ratio:16/9){
+  #unity-canvas{width:100vw!important;height:100vh!important;width:100dvw!important;height:100dvh!important}
 }

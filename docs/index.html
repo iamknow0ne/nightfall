@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060e15">
   <title>NIGHTFALL</title>
+  <meta name="description" content="A solo cyberpunk action RPG in your browser. 50 fighters, eight city maps, destructible streets.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NIGHTFALL">
+  <meta property="og:description" content="A solo cyberpunk action RPG in your browser. 50 fighters, eight city maps, destructible streets.">
+  <meta property="og:url" content="https://iamknow0ne.github.io/nightfall/">
+  <meta property="og:image" content="https://iamknow0ne.github.io/nightfall/Assets/Share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="Assets/Nightfall.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 44'%3E%3Cpath fill='%23ff393f' d='M1 22 21 2h7L1 29zm1 14L37 1h6L5 40H1zm13 4L43 12v8L23 40zm16 0 12-12v7l-5 5z'/%3E%3C/svg%3E">
   <link rel="preload" href="Assets/Title.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="Assets/Kira.png" as="image">
@@ -72,25 +84,64 @@
       </header>
       <div class="bindings">
         <dl>
-          <div><dt>Move / hold to walk</dt><dd><kbd>WASD</kbd> <kbd>Z</kbd></dd></div>
+          <div><dt>Move</dt><dd><kbd data-keys="WASD">WASD</kbd><kbd>Arrows</kbd></dd></div>
+          <div><dt>Walk while moving</dt><dd><kbd data-keys="Z">Z</kbd></dd></div>
           <div><dt>Dash / counter</dt><dd><kbd>Space</kbd></dd></div>
           <div><dt>Jump</dt><dd><kbd>Shift</kbd></dd></div>
           <div><dt>Auto path / battle</dt><dd><kbd>Tab</kbd></dd></div>
-          <div><dt>Switch camera / HUD</dt><dd><kbd>V</kbd> <kbd>B</kbd></dd></div>
-          <div><dt>Photo mode</dt><dd><kbd>C</kbd></dd></div>
+          <div><dt>Turn the camera</dt><dd><kbd>Middle mouse</kbd></dd></div>
+          <div><dt>Camera / hide display</dt><dd><kbd data-keys="V">V</kbd><kbd data-keys="B">B</kbd></dd></div>
           <div><dt>Pause / settings</dt><dd><kbd>Esc</kbd></dd></div>
         </dl>
         <dl>
-          <div><dt>Attack / hold for combo</dt><dd><kbd>J</kbd></dd></div>
-          <div><dt>Follow-up</dt><dd><kbd>K</kbd></dd></div>
-          <div><dt>Signature</dt><dd><kbd>X</kbd></dd></div>
-          <div><dt>Elemental attacks</dt><dd><kbd>Q E R</kbd></dd></div>
-          <div><dt>Execute</dt><dd><kbd>F</kbd></dd></div>
-          <div><dt>Hijack</dt><dd><kbd>H</kbd></dd></div>
+          <div><dt>Attack / hold for combo</dt><dd><kbd data-keys="J">J</kbd><kbd>Click</kbd></dd></div>
+          <div><dt>Follow-up on gold</dt><dd><kbd data-keys="K">K</kbd></dd></div>
+          <div><dt>Signature</dt><dd><kbd data-keys="X">X</kbd></dd></div>
+          <div><dt>Elemental attacks</dt><dd><kbd data-keys="Q">Q</kbd><kbd data-keys="E">E</kbd></dd></div>
+          <div><dt>Ultimate at full energy</dt><dd><kbd data-keys="R">R</kbd></dd></div>
+          <div><dt>Execute</dt><dd><kbd data-keys="F">F</kbd></dd></div>
+          <div><dt>Hijack</dt><dd><kbd data-keys="H">H</kbd></dd></div>
+          <div><dt>Photo mode</dt><dd><kbd data-keys="C">C</kbd></dd></div>
         </dl>
       </div>
-      <p>Press K when the gold diamond lights up for a perfect follow-up.</p>
+      <dl class="touch-guide">
+        <div><dt>Drag on the left</dt><dd>Move</dd></div>
+        <div><dt>Hold the sword</dt><dd>Chase, strike, finish</dd></div>
+        <div><dt>Double arrow</dt><dd>Dash and counter</dd></div>
+        <div><dt>Skill button</dt><dd>Strongest skill ready</dd></div>
+        <div><dt>Swipe up on the right</dt><dd>Jump</dd></div>
+        <div><dt>Drag on the right</dt><dd>Turn the camera</dd></div>
+      </dl>
+      <footer>
+        <p class="key-note">Press <kbd data-keys="K">K</kbd> when the gold diamond lights up for a perfect follow-up. You can change every key in Settings.</p>
+        <p class="touch-note">Settings has more buttons, sizes and a left-handed layout.</p>
+        <button id="show-credits" type="button">Credits</button>
+      </footer>
     </form>
+  </dialog>
+
+  <dialog id="credits" aria-labelledby="credits-title">
+    <form method="dialog">
+      <header>
+        <h2 id="credits-title">Credits</h2>
+        <button type="submit" aria-label="Close credits" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 3 18 18M3 21 21 3"/></svg>
+        </button>
+      </header>
+    </form>
+    <ul>
+      <li><strong>Jolt Physics</strong> by Jorrit Rouwe. <a href="StreamingAssets/Jolt-License.txt" target="_blank" rel="noopener">MIT</a></li>
+      <li><strong>Effekseer</strong> by the Effekseer Project. <a href="StreamingAssets/Effekseer-License.txt" target="_blank" rel="noopener">MIT</a></li>
+      <li><strong>Humanoit</strong> rendering code and maps by Avetis Zakharyan and contributors. <a href="StreamingAssets/Humanoit-License.txt" target="_blank" rel="noopener">MIT</a></li>
+      <li><strong>GNM Head v4</strong> head anatomy by Google. <a href="StreamingAssets/GNM-License.txt" target="_blank" rel="noopener">Apache 2.0</a></li>
+      <li><strong>MediaPipe</strong> face model by Google. <a href="Assets/LICENSE-MediaPipe.txt" target="_blank" rel="noopener">Apache 2.0</a></li>
+      <li><strong>Motion</strong> from generated, captured and hand-made performances. <a href="StreamingAssets/Motion-Credits.txt" target="_blank" rel="noopener">Sources</a></li>
+      <li><strong>Carnegie Mellon Motion Capture</strong> converted by Bruce Hahne. <a href="Assets/CMU.txt" target="_blank" rel="noopener">Notice</a></li>
+      <li><strong>KungfuAthleteBot</strong> martial arts motion. <a href="StreamingAssets/Wushu-License.txt" target="_blank" rel="noopener">License</a></li>
+      <li><strong>Universal Animation Library</strong> by Quaternius. <a href="Assets/Quaternius.txt" target="_blank" rel="noopener">CC0</a></li>
+      <li><strong>Surface scans</strong> by ambientCG and 3dtextures.me. <a href="StreamingAssets/Materials-CC0.txt" target="_blank" rel="noopener">CC0</a></li>
+      <li><strong>Barlow</strong> typeface by Jeremy Tribby. <a href="Assets/Barlow.txt" target="_blank" rel="noopener">Open Font License</a></li>
+    </ul>
   </dialog>
 </body>
 </html>

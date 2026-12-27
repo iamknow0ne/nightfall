@@ -4,7 +4,17 @@
 
 A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-hit chains, signature attacks and eight city maps, each with its own warden. Everyone is available from the start. Recruiting improves ranks using in-game currency.
 
-**Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
+**Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape, then switch Gore off in the Game tab before deploying.
+
+## Settings, keys and touch in 1.22.0
+
+- **Settings.** Five tabs replace the row of small switches: Picture, Sound, Game, Controls and Save. They work with the mouse, a finger or the arrow keys, and each option explains itself.
+- **Picture.** Choose the quality, frame rate limit and brightness. In the browser you can also choose the resolution and fullscreen while playing. Automatic quality still steps down if the game runs slowly.
+- **Your keys.** Every action can move to another key under **Controls**. If the key is taken, the two actions swap. **Reset all keys** restores the defaults.
+- **Your letters.** The game shows the letters printed on your keyboard. On AZERTY it now says ZQSD, A and W instead of WASD, Q and Z.
+- **Touch.** Phones and tablets get a stick and three buttons. **Hold the sword** and the fighter runs to the nearest enemy, strikes, follows up and finishes. With nobody near she walks to the goal. The other two buttons dash and fire the strongest skill that is ready. Swipe up to jump. Settings offers a button for every action, other sizes and a left-handed layout.
+- **Browser saves.** Download a backup, restore it on another computer, or start over. Older saves carry on unchanged.
+- **Browser fixes.** Resizing the window no longer changes the resolution. Sound stops in a hidden tab. Leaving fullscreen pauses the mission. Leaving a mission asks first.
 
 ## Swordplay and faces in 1.21.0
 
@@ -42,7 +52,7 @@ Click **Change Mission** in the lobby to open The City. Its eight places are roo
 - **Allies.** Choose a Vanguard fighter beside **Deploy**.
 - **The Descent and Warden Rush.** Endless floors with a choice of augments, or all eight wardens in a row.
 
-The outfits and combat motion of all 50 operatives have also been revised. Hold the **middle mouse button** and drag, or press **,** and **.**, to turn the camera on a map. Add `?res=1280` to the address on a slow GPU.
+The outfits and combat motion of all 50 operatives have also been revised. Hold the **middle mouse button** and drag, or press **,** and **.**, to turn the camera on a map. Choose 1280 under Resolution on a slow GPU.
 
 ## Training camera and weapon motion in 1.17.0
 
@@ -114,9 +124,9 @@ Choose **Loadout → Training**, press **T** and hold **J** to compare the weapo
 
 ## Start playing
 
-Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Choose **Play game** to download about 159 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
+Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Touch controls are included, but the game has not been tested on real phones, and older ones may not have enough memory. Choose **Play game** to download about 159 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
 
-Choose **Operatives** to switch fighters. Choose **Loadout → Training** to test a weapon or **Deploy** to enter a mission. Use the controls during loading to see the key bindings.
+Choose **Operatives** to switch fighters. Choose **Loadout → Training** to test a weapon or **Deploy** to enter a mission. Use the controls during loading to see the key bindings. The table shows the defaults on a QWERTY keyboard.
 
 | Input | Action |
 | --- | --- |
@@ -139,13 +149,15 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.21.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.22.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
 - [Jolt Physics 5.3.0](https://github.com/jrouwe/JoltPhysics) by Jorrit Rouwe, [MIT license](docs/StreamingAssets/Jolt-License.txt).
 - [Effekseer for Unity 1.80.8](https://github.com/effekseer/EffekseerForUnity) by the Effekseer Project, [MIT license](docs/StreamingAssets/Effekseer-License.txt).
 - [Humanoit](https://github.com/azakhary/humanoit) rendering code and Soft Porcelain v1 maps by Avetis Zakharyan and Humanoit contributors, adapted under the [MIT license](docs/StreamingAssets/Humanoit-License.txt).
+- Head anatomy is derived from [GNM Head v4](https://github.com/google/gnm) by Google. [Apache 2.0 license](docs/StreamingAssets/GNM-License.txt).
+- Parts of nine cuts were authored from motion generated with [NVIDIA Kimodo](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2). [Motion credits](docs/StreamingAssets/Motion-Credits.txt).
 - The facial meshes adapt the [MediaPipe canonical face model](https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_geometry/data), using fitted landmarks, subdivision and additional scalp and jaw geometry. [Apache 2.0 license](docs/Assets/LICENSE-MediaPipe.txt).
 - The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Motion clips retargeted from [Bruce Hahne’s BVH conversion](docs/Assets/CMU.txt).
 - Four sword swings and one sprint adapt the [Universal Animation Library](https://quaternius.com/) packs by Quaternius, [CC0 1.0](docs/Assets/Quaternius.txt).
