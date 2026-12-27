@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Swordplay and faces in 1.21.0
+
+- **Two hands on the sword.** All nine sword fighters have new guards and cuts. The right hand leads under the guard and the left hand drives from the end of the hilt. One hand lets go only for the last reach of the widest finishers.
+- **Cuts that connect.** Every cut ends in a resting place where another one starts: over the shoulder, behind either hip or above the brow. Several four-hit strings changed order to follow this.
+- **Running and stowing.** Some sword fighters now run with both hands on the hilt. A sword worn at the hip hangs at an angle like a scabbard.
+- **Blades.** Kira, Rose, Akari and Celeste carry wider blades that stay visible at play distance. Reach is unchanged.
+- **Faces.** All 50 heads have new anatomy: profiles, jaws, eyelids, ears and necks. Each keeps her own painted face, skin tone, eyes and hairstyle. Side hair now falls over or behind the ears.
+
 ## Movement in 1.20.0
 
 - **One line for the blade.** A drawn weapon now holds a single angle through runs, turns, stops and dashes. It trails behind or rests against the shoulder instead of swinging with the arm. Each weapon type has three ways of carrying it.
@@ -131,7 +139,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.20.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.21.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 

@@ -1,6 +1,6 @@
-Generated motion in NIGHTFALL 1.20.0
+Generated motion in NIGHTFALL
 
-The steps, hips, spine and free arm of nine sword and twin-blade cuts were
+The steps and part of the hips and spine of nine sword and twin-blade cuts were
 authored from motion generated with NVIDIA Kimodo-SOMA-RP v1.2
 (https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2), used under the NVIDIA Open
 Model License. NVIDIA claims no ownership of generated output. The code is
