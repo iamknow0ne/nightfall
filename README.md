@@ -6,6 +6,16 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Light and materials in 1.19.0
+
+- **Scanned surfaces.** Concrete, asphalt, paving, timber, plaster, rust, snow, marble and metal use photographed CC0 materials. Leather, cloth, armor and skin pores have close-range scans too.
+- **Sunlight and shadow.** Buildings, gantries and cargo now cast soft shadows on the ground, on each other and on fighters.
+- **Traced light.** Each frame traces short rays through the visible scene for contact shadows, darker corners and color that bounces between nearby surfaces. Fighter shadows are ray traced against their limbs.
+- **Reflections.** Armor, leather, glass and wet floors reflect the place you are standing in.
+- **Camera.** A film-style response keeps highlights in lamps, neon and the eclipse from clipping.
+
+The tracing works on what the camera can see. Browsers do not offer hardware ray tracing. If the game stays below 46 frames per second it reduces this light detail by itself. Switch **Shadows** or **Occlusion** off in settings to go further.
+
 ## The city in 1.18.0
 
 Click **Change Mission** in the lobby to open The City. Its eight places are rooftops, a snowbound transit hub, a hillside shrine, a military depot, a night market, flood tunnels, a foundry and a corporate tower. Each has its own route, hazards, hidden cache and warden.
@@ -88,7 +98,7 @@ Choose **Loadout → Training**, press **T** and hold **J** to compare the weapo
 
 ## Start playing
 
-Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Choose **Play game** to download about 104 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
+Open the game in a current desktop browser with WebGL 2 and hardware acceleration. Choose **Play game** to download about 159 MB. Use the fullscreen control in the top-right corner before launch, or move the pointer to the top center during play.
 
 Choose **Operatives** to switch fighters. Choose **Loadout → Training** to test a weapon or **Deploy** to enter a mission. Use the controls during loading to see the key bindings.
 
@@ -113,7 +123,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.18.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.19.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
@@ -123,4 +133,5 @@ Version 1.18.0. The `docs` directory contains the compiled Unity player for GitH
 - The facial meshes adapt the [MediaPipe canonical face model](https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_geometry/data), using fitted landmarks, subdivision and additional scalp and jaw geometry. [Apache 2.0 license](docs/Assets/LICENSE-MediaPipe.txt).
 - The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Motion clips retargeted from [Bruce Hahne’s BVH conversion](docs/Assets/CMU.txt).
 - Four sword swings and one sprint adapt the [Universal Animation Library](https://quaternius.com/) packs by Quaternius, [CC0 1.0](docs/Assets/Quaternius.txt).
+- Surface scans by [ambientCG](https://ambientcg.com/) and one skin scan by [3dtextures.me](https://3dtextures.me/), [CC0 1.0](docs/StreamingAssets/Materials-CC0.txt).
 - [Barlow](docs/Assets/Barlow.txt) and [Barlow Condensed](docs/Assets/Condensed.txt), SIL Open Font License.

@@ -88,6 +88,38 @@
     return cfg;
   }
 
+  // The effects plug-in reads blend and depth state back and polls for errors
+  // every frame. In a browser each of those questions stalls the page until the
+  // graphics process has caught up. Keep a copy of the state here and answer from
+  // it. Errors are still reported normally until the first frame is on screen.
+  let settled = false;
+  function answerLocally() {
+    const P = WebGL2RenderingContext.prototype;
+    if (P.nightfall) return;
+    P.nightfall = true;
+    const states = new WeakMap();
+    const of = gl => {
+      let state = states.get(gl);
+      if (!state) states.set(gl, state = new Map([[0x0B45, 0x0405], [0x0B72, true], [0x0B74, 0x0201],
+        [0x8009, 0x8006], [0x883D, 0x8006], [0x80C9, 1], [0x80C8, 0], [0x80CB, 1], [0x80CA, 0]]));
+      return state;
+    };
+    const watch = (name, keep) => {
+      const call = P[name];
+      P[name] = function(a, b, c, d) { keep(of(this), a, b, c, d); return call.call(this, a, b, c, d); };
+    };
+    watch('cullFace', (s, mode) => s.set(0x0B45, mode));
+    watch('depthMask', (s, on) => s.set(0x0B72, !!on));
+    watch('depthFunc', (s, f) => s.set(0x0B74, f));
+    watch('blendEquation', (s, e) => { s.set(0x8009, e); s.set(0x883D, e); });
+    watch('blendEquationSeparate', (s, rgb, a) => { s.set(0x8009, rgb); s.set(0x883D, a); });
+    watch('blendFunc', (s, from, to) => { s.set(0x80C9, from); s.set(0x80CB, from); s.set(0x80C8, to); s.set(0x80CA, to); });
+    watch('blendFuncSeparate', (s, from, to, fromA, toA) => { s.set(0x80C9, from); s.set(0x80C8, to); s.set(0x80CB, fromA); s.set(0x80CA, toA); });
+    const ask = P.getParameter, error = P.getError;
+    P.getParameter = function(name) { const state = of(this); return state.has(name) ? state.get(name) : ask.call(this, name); };
+    P.getError = function() { return settled ? 0 : error.call(this); };
+  }
+
   // Width of the drawing buffer. 1600 stays the default. Open the page with
   // ?res=1280 for slow GPUs or ?res=2240 for sharp high-DPI displays. The
   // choice is remembered; ?res=1600 restores the default.
@@ -108,6 +140,7 @@
       if (typeof DecompressionStream !== 'function') {
         throw new Error('Please update your browser to use compressed game downloads.');
       }
+      answerLocally();
       ui.progress(0, 'Connecting');
       const manifest = await fetch('build.json', {cache:'no-cache'});
       if (!manifest.ok) throw new Error('The game build is unavailable. Please try again shortly.');
@@ -132,6 +165,7 @@
       await Promise.race([firstFrame, new Promise((_, reject) => setTimeout(() =>
         reject(new Error('The district took too long to start. Try again in a fresh tab.')), 90000))]);
       if (failed) return;
+      settled = true;
       ui.ready();
       canvas.focus({preventScroll:true});
       // Pause Unity input on browser blur. The game also pauses the mission.

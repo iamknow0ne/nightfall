@@ -1,0 +1,10 @@
+NIGHTFALL uses these scanned materials, released under CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+ambientCG (https://ambientcg.com/) by Lennart Demes:
+Asphalt031, Concrete034, Concrete046, CorrugatedSteel007A, DiamondPlate008C, Fabric061, Fabric081C, Fabric083, Gravel023, Ground068, Leather037, Marble012, Metal009, Metal027, MetalPlates013, PaintedMetal006, PavingStones150, Planks037A, Plaster001, RoofingTiles013A, Rust009, Snow014, Tiles107
+
+3dtextures.me (https://3dtextures.me/) by Joao Paulo:
+Human Skin 001
+
+The scans were recolored and packed for the game.
