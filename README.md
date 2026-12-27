@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape to turn gore off before deploying.
 
+## Movement in 1.20.0
+
+- **One line for the blade.** A drawn weapon now holds a single angle through runs, turns, stops and dashes. It trails behind or rests against the shoulder instead of swinging with the arm. Each weapon type has three ways of carrying it.
+- **Put away, drawn with style.** Once an area is quiet, swords, hammers, twin blades and pistols go back to the hip, back or holster and the fighter runs with free arms. The next attack draws straight into the first cut. Spears stay in hand.
+- **Linked cuts.** Every cut of a sword or hammer combo starts close to where the last one ended. The blade no longer returns to a resting pose between hits.
+- **Faster.** Running is 23% quicker, a dash covers 3.7 m in 0.35 s, and basic attacks take 19% less time. Enemies attack, recover and give chase a little faster too.
+- **Lunges.** The steps, hips and spine of nine sword and twin-blade cuts were rebuilt from generated performances.
+
 ## Light and materials in 1.19.0
 
 - **Scanned surfaces.** Concrete, asphalt, paving, timber, plaster, rust, snow, marble and metal use photographed CC0 materials. Leather, cloth, armor and skin pores have close-range scans too.
@@ -123,7 +131,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.19.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.20.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
