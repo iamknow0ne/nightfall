@@ -4,7 +4,23 @@
 
 A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-hit chains, signature attacks and eight city maps, each with its own warden. Everyone is available from the start. Recruiting improves ranks using in-game currency.
 
-**Contains blood, dismemberment and bright flashes.** Click the settings icon in the lobby or press Escape, then switch Gore off in the Game tab before deploying.
+**Contains blood, dismemberment and bright flashes.** Open **Comms** or press Escape in the command room, then switch Gore off in the Game tab before deploying.
+
+## New bodies and headquarters in 1.24.0
+
+- **Bodies.** All 50 operatives have been rebuilt on real anatomy: natural shoulders, bust, waist, hips and limbs instead of inflated tubes. Every fighter keeps her own height and build, her face, her skin tone and her outfit, which now follows the body under it.
+- **Headquarters.** The menus are rooms on one floor, and the camera walks between them. The bar at the top is the floor plan. **Page Up / Page Down** moves to the next room.
+- **People at work.** Each operative has three pastimes of her own, out of forty: polishing a blade, repairing a drone, tai chi, painting, tea, a phone call, dancing. The one you lead changes what she does every few seconds, and others are busy around her. In the command room, select a person by her name tag to open her file.
+
+| Room | What it holds |
+| --- | --- |
+| Comms | Settings |
+| Dojo | Training, Target Drill, Free Run |
+| Wardrobe | Dyes, headgear, portrait pose (the former Fitting Room) |
+| Lounge | All 50 operatives |
+| Command | Your operative, the city map, Deploy |
+| Armory | Weapon, armor and skill upgrades, sigils, loadout |
+| Hangar | Rank draws |
 
 ## Controls in 1.23.0
 
@@ -171,7 +187,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.23.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.24.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
