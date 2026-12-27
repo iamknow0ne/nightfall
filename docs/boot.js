@@ -88,6 +88,18 @@
     return cfg;
   }
 
+  // Width of the drawing buffer. 1600 stays the default. Open the page with
+  // ?res=1280 for slow GPUs or ?res=2240 for sharp high-DPI displays. The
+  // choice is remembered; ?res=1600 restores the default.
+  function renderWidth() {
+    const asked = Number(new URLSearchParams(location.search).get('res'));
+    try {
+      if (asked >= 960 && asked <= 2880) localStorage.setItem('nightfall.res', String(asked));
+      const kept = Number(localStorage.getItem('nightfall.res'));
+      return kept >= 960 && kept <= 2880 ? kept : 1600;
+    } catch { return asked >= 960 && asked <= 2880 ? asked : 1600; }
+  }
+
   ui.onStart(async () => {
     try {
       if (typeof WebAssembly !== 'object' || !document.createElement('canvas').getContext('webgl2')) {
@@ -106,7 +118,7 @@
       const cfg = {
         ...binary, frameworkUrl: build.framework, streamingAssetsUrl:'StreamingAssets',
         productVersion: build.version, productName:'Nightfall', companyName:'Scarlet District',
-        devicePixelRatio: Math.max(.5, Math.min(window.devicePixelRatio || 1, 1600 / Math.max(1, canvas.clientWidth))),
+        devicePixelRatio: Math.max(.5, Math.min(window.devicePixelRatio || 1, renderWidth() / Math.max(1, canvas.clientWidth))),
         showBanner(message, type) {
           if (type === 'error') {
             console.error(message);
