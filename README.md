@@ -6,6 +6,13 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Open **Comms** or press Escape in the command room, then switch Gore off in the Game tab before deploying.
 
+## Character polish in 1.25.0
+
+- **Hair.** Open hairstyles now have a natural hairline, a real forehead and bangs that part, lift and fall past the temples. The scalp fades into the skin instead of ending in a band. Tied hair leaves loose strands in front of the ears.
+- **Faces.** Skin is less oily and shadows gather under the jaw. Each operative rests on her own expression, and it follows what she is doing: she laughs with friends, frowns over the anvil and closes her eyes to meditate.
+- **Necks and shoulders.** Slimmer necks with visible muscle, a clean collar line and rounder, lighter shoulders.
+- **Outfits.** Breastplates and coats follow the bust and turn in at the waist. Polished plates lost their facets. Straps, ropes and cables lie on the body. Dark suits keep their shape in low light.
+
 ## New bodies and headquarters in 1.24.0
 
 - **Bodies.** All 50 operatives have been rebuilt on real anatomy: natural shoulders, bust, waist, hips and limbs instead of inflated tubes. Every fighter keeps her own height and build, her face, her skin tone and her outfit, which now follows the body under it.
@@ -187,7 +194,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.24.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.25.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 
