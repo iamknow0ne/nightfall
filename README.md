@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Open **Comms** or press Escape in the command room, then switch Gore off in the Game tab before deploying.
 
+## New city, new enemies, new moves in 1.26.0
+
+- **All eight maps rebuilt.** Station halls, a hillside shrine, a foundry with molten channels, storm drains, an army depot, a marble tower and the rooftops are now built and lit in Blender, with real signs, wet floors that mirror them and light that falls where the lamps are. Routes, cover and fights stay where they were.
+- **Headquarters rebuilt.** The seven rooms have the same treatment. The new rooms load in the background and replace the plain ones when they arrive.
+- **New soldiers.** The street trooper, the armored heavy and the hooded marksman are complete new models. Every enemy now wears chipped paint, bare steel and dirt.
+- **New moves.** Heavy cuts, spins, kicks and rising strikes for katana, twin blades, spears, cleavers and fists follow recorded performances. Hit timing, reach and damage have not changed.
+- **First visit to a map** downloads 5 to 17 MB for its scenery. The browser keeps it afterwards.
+
 ## Character polish in 1.25.0
 
 - **Hair.** Open hairstyles now have a natural hairline, a real forehead and bangs that part, lift and fall past the temples. The scalp fades into the skin instead of ending in a band. Tied hair leaves loose strands in front of the ears.
@@ -194,7 +202,7 @@ Progress saves to the current browser profile on this site. Clearing site data r
 
 ## Web edition
 
-Version 1.25.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
+Version 1.26.0. The `docs` directory contains the compiled Unity player for GitHub Pages. It includes a WebAssembly executable, the game assets, and a loader that assembles compressed files with automatic retries. The Unity editor project is maintained separately.
 
 ## Credits and notices
 

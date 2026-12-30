@@ -10,3 +10,6 @@ Built with Meta Llama 3.
 Neither model is included in the game. Blade paths, hit timing and all other
 moves are the project's own animation. See also CMU.txt, Quaternius.txt and
 Wushu-License.txt for the recorded motion used elsewhere.
+
+Mixamo (Adobe)
+Heavy cuts, spins, kicks and rising strikes are converted from Mixamo motions, https://www.mixamo.com/, used under Adobe's terms, which allow use inside games. The original files are not distributed.

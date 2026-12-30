@@ -8,3 +8,6 @@ Asphalt031, Concrete034, Concrete046, CorrugatedSteel007A, DiamondPlate008C, Fab
 Human Skin 001
 
 The scans were recolored and packed for the game.
+
+Poly Haven, https://polyhaven.com/, CC0 1.0
+Street, workshop and factory props in the maps and the headquarters.
