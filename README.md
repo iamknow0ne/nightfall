@@ -6,6 +6,14 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Open **Comms** or press Escape in the command room, then switch Gore off in the Game tab before deploying.
 
+## A different cast and a city that breaks in 1.27.0
+
+- **49 new outfits.** Every operative now looks like her name: her own cut, colors, prints, headgear and weapon model. Kira keeps hers. Faces and skin tones have not changed, and skirts, coats and fringes move with the body.
+- **Five new species.** A hound that pounces, a drone that hovers and fires, a spider that lunges, a brute that slams and charges, and a centipede that dives under the floor and comes up at the mark. They walk on their own legs and fall apart into real pieces. Soldiers and bosses now differ in height and posture.
+- **Real physics.** [Jolt Physics 5.7](https://github.com/jrouwe/JoltPhysics) moves what breaks. Pieces take the shape of the object they come from, tumble down stairs, pile up and get kicked around. Light objects can be knocked over whole, hanging ones swing, and what stood on a broken table falls with it. Undercut wall facing comes down.
+- **Water that answers.** Steps, falling pieces and blasts send waves through puddles, canals and wet floors, and bend the reflections.
+- **Weather that changes.** Rain, snow and wind build up and pass, with thunder in a downpour. Leaves and paper run in the gusts, drains steam, wires short out, crows take off and traffic crosses the sky.
+
 ## New city, new enemies, new moves in 1.26.0
 
 - **All eight maps rebuilt.** Station halls, a hillside shrine, a foundry with molten channels, storm drains, an army depot, a marble tower and the rooftops are now built and lit in Blender, with real signs, wet floors that mirror them and light that falls where the lamps are. Routes, cover and fights stay where they were.
