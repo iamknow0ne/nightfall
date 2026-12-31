@@ -1,0 +1,25 @@
+Hero, armor, hair and face models of NIGHTFALL
+===============================================
+
+Built with DINOv3.
+
+TRELLIS.2, Microsoft Corporation. MIT License.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+  persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+  https://github.com/microsoft/TRELLIS.2
+
+FLUX.2 [klein] 4B, Black Forest Labs. Apache License 2.0.
+  https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+
+GNM, Google. Apache License 2.0. The base of the hero's body, face and expressions.
+  See GNM-License.txt.
+
+MediaPipe Face Landmarker, Google. Apache License 2.0.
+  https://github.com/google-ai-edge/mediapipe
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+None of the models themselves is part of the game. Their results were fitted, cut, repainted and packed by the scripts in Art/hero.

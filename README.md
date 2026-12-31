@@ -6,6 +6,15 @@ A solo cyberpunk action RPG with 50 playable operatives, personal weapons, four-
 
 **Contains blood, dismemberment and bright flashes.** Open **Comms** or press Escape in the command room, then switch Gore off in the Game tab before deploying.
 
+## Your own hero in 2.0
+
+- **Create her.** Six faces, ten complexions, twelve eye colors, seven hairstyles in eighteen colors with separate tips, lipstick, eye shadow, blush and eyeliner, eleven sliders for the shape of the face, height and name. Looks can be saved and worn again. The 50 operatives are still here: they teach her their fighting styles or come along as allies.
+- **Armor you can see.** Twelve sets, each cut into chest, shoulders, gloves, legs and boots. Every piece shows on her body and mixes with every other. Fourteen dyes per piece. Find all five armor pieces of a set to wear its look over any gear.
+- **Loot.** Missions, the Descent and Warden Rush now leave equipment in six rarities with rolled traits, gems and set bonuses. Each district has two sets of its own.
+- **Growth.** Enhance, reroll, merge, fuse and salvage gear. The hero gains levels up to 100 and awakens five times. Thirty threat levels make enemies stronger and their loot better.
+- **A living face.** She blinks, looks around, grits her teeth in a fight and smiles at home.
+- **Your progress stays.** Old gear and upgrades became her first pieces. You can still play as an operative: choose **Later** in the creator.
+
 ## A different cast and a city that breaks in 1.27.0
 
 - **49 new outfits.** Every operative now looks like her name: her own cut, colors, prints, headgear and weapon model. Kira keeps hers. Faces and skin tones have not changed, and skirts, coats and fringes move with the body.

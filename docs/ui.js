@@ -278,9 +278,10 @@
 
   // The HUD occupies both top corners. Reveal the browser control at the
   // center edge only, without an invisible hit area over the game.
-  document.addEventListener('pointermove', ({clientX,clientY}) => {
-    if (screen.state !== 'playing' || fullscreen.hidden) return;
-    const show = clientY < 48 && Math.abs(clientX - innerWidth / 2) < 70;
+  document.addEventListener('pointermove', ({clientX,clientY,pointerType}) => {
+    // Only from the very edge, and never under a fingertip: the game's own tabs are just below.
+    if (screen.state !== 'playing' || fullscreen.hidden || pointerType === 'touch') return;
+    const show = clientY < (fullscreen.hasAttribute('data-show') ? 40 : 10) && Math.abs(clientX - innerWidth / 2) < 70;
     if (!show && !fullscreen.hasAttribute('data-show')) return;
     clearTimeout(hideTimer);
     if (!show) return fullscreen.removeAttribute('data-show');
